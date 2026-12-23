@@ -1,0 +1,111 @@
+---
+import Fill from './Fill.astro';
+import { site } from '../config/site';
+import { privacy } from '../i18n/privacy';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const p = privacy[lang];
+const home = lang === 'pl' ? '/' : '/en/';
+const vars = {
+  email: site.email,
+  nip: site.legal.nip,
+  regon: site.legal.regon,
+  formProvider: site.privacy.formProvider,
+  hosting: site.privacy.hosting,
+  retention: lang === 'pl' ? site.privacy.retention : site.privacy.retentionEn,
+};
+---
+
+<article class="privacy t">
+  <p class="privacy__draft" role="note"><Fill text={p.draft} vars={vars} lang={lang} /></p>
+  <h1 class="privacy__title"><Fill text={p.title} vars={vars} lang={lang} /></h1>
+  <p class="privacy__updated"><Fill text={p.updated} vars={vars} lang={lang} /></p>
+
+  {p.sections.map((s) => (
+    <section>
+      <h2 class="privacy__h"><Fill text={s.h} vars={vars} lang={lang} /></h2>
+      {s.p?.map((text) => (
+        <p class="privacy__p"><Fill text={text} vars={vars} lang={lang} /></p>
+      ))}
+      {s.list && (
+        <ul class="privacy__list">
+          {s.list.map((item) => (
+            <li><Fill text={item} vars={vars} lang={lang} /></li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+
+  <a class="privacy__back" href={home}><Fill text={p.back} vars={vars} lang={lang} /></a>
+</article>
+
+<style>
+  .privacy {
+    max-width: 820px;
+    padding: clamp(56px, 8vw, 120px) var(--pad);
+  }
+
+  .privacy__draft {
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    background: var(--orange);
+    color: #0D0D0D;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px dashed #0D0D0D;
+  }
+
+  .privacy__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .privacy__updated {
+    margin: 12px 0 48px;
+    color: var(--muted);
+    font-size: .9375rem;
+  }
+
+  .privacy__h {
+    margin: 48px 0 16px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+
+  .privacy__p,
+  .privacy__list {
+    max-width: 65ch;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .privacy__p {
+    margin-bottom: 12px;
+  }
+
+  .privacy__list {
+    padding-left: 1.25em;
+  }
+
+  .privacy__list li {
+    margin-bottom: 8px;
+  }
+
+  .privacy__back {
+    display: inline-block;
+    margin-top: 56px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+</style>

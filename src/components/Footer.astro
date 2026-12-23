@@ -1,0 +1,69 @@
+---
+import { content } from '../i18n/content';
+import { site } from '../config/site';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const f = content[lang].footer;
+const privacyHref = lang === 'pl' ? '/polityka-prywatnosci/' : '/en/privacy-policy/';
+---
+
+<footer class="footer t">
+  <div class="footer__row">
+    <p class="footer__name">{site.name}</p>
+    <p class="footer__legal">{site.legal.form} · NIP {site.legal.nip} · REGON {site.legal.regon}</p>
+    <a class="footer__link" href={privacyHref}>{f.privacy}</a>
+    <p class="footer__copy">© 2026 {site.name}</p>
+    <a class="footer__link footer__top" href="#main">{f.top}</a>
+  </div>
+  <p class="footer__big" aria-hidden="true">{site.name}</p>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg);
+    border-top: 2px solid var(--fg);
+    overflow: hidden;
+  }
+
+  .footer__row {
+    padding: 40px var(--pad) 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    align-items: baseline;
+    font-size: .9375rem;
+  }
+
+  .footer__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .footer__top {
+    margin-left: 0;
+  }
+
+  .footer__big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    /* 10.14em szerokości minus ~45% ostatniej litery: obcięta tylko część „k” */
+    font-size: calc((100vw - var(--pad)) / 9.81);
+    line-height: .8;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: var(--orange);
+    padding-left: calc(var(--pad) - 0.04em);
+    margin-bottom: -0.1em;
+  }
+
+  @media (min-width: 768px) {
+    .footer__top {
+      margin-left: auto;
+    }
+  }
+</style>

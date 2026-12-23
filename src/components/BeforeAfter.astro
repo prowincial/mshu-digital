@@ -1,0 +1,490 @@
+---
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const h = t(lang).hero;
+---
+
+<figure class="ba-wrap">
+  <div class="ba" data-ba data-valuetext={h.valuetext} style="--pos:50%">
+    <div class="ba__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="ba__view">
+      <div class="ba__layer ba__before" aria-hidden="true">
+        <div class="old__head">STOLARNIA SĘK</div>
+        <div class="old__welcome">*** Witamy na naszej stronie!!! ***</div>
+        <div class="old__links">Strona główna | O nas | Oferta | Galeria | Kontakt</div>
+        <div class="old__cols">
+          <div class="old__menu">
+            <p class="old__menu-title">MENU</p>
+            <p>» Meble kuchenne</p>
+            <p>» Szafy</p>
+            <p>» Schody</p>
+            <p>» Cennik</p>
+          </div>
+          <div class="old__main">
+            <p class="old__h">O FIRMIE</p>
+            <p class="old__text">Firma STOLARNIA SĘK istnieje na rynku od wielu lat. Zapraszamy do zapoznania się z naszą ofertą. Strona w budowie!</p>
+            <div class="old__photo">[ brak zdjęcia ]</div>
+          </div>
+        </div>
+        <div class="old__foot">
+          <p>Najlepiej oglądać w rozdzielczości 800x600</p>
+          <p>Ostatnia aktualizacja: 12.03.2009</p>
+        </div>
+      </div>
+      <div class="ba__layer ba__after" aria-hidden="true">
+        <div class="new__top">
+          <div>
+            <div class="new__logo">Sęk</div>
+            <div class="new__sub">stolarnia</div>
+          </div>
+          <div class="new__nav">
+            <span>Oferta</span>
+            <span>Realizacje</span>
+            <span>Kontakt</span>
+            <span class="new__call">Zadzwoń</span>
+          </div>
+        </div>
+        <div class="new__hero">
+          <div class="new__illus">
+            <span class="cab"></span>
+            <span class="shelf shelf--1"></span>
+            <span class="shelf shelf--2"></span>
+            <span class="lamp"></span>
+          </div>
+          <div>
+            <div class="new__title">Meble na wymiar, które zostają na lata.</div>
+            <p class="new__lead">Projekt, wykonanie i montaż w Warszawie.</p>
+            <span class="new__cta">Umów bezpłatny pomiar</span>
+          </div>
+        </div>
+        <div class="new__features">
+          <span>Projekt 3D</span>
+          <span>Własny warsztat</span>
+          <span>Montaż w cenie</span>
+        </div>
+      </div>
+    </div>
+    <span class="ba__tag ba__tag--before">{h.before}</span>
+    <span class="ba__tag ba__tag--after">{h.after}</span>
+    <div class="ba__handle" aria-hidden="true">
+      <span class="ba__knob">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#0D0D0D" stroke-width="2.5"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>
+      </span>
+    </div>
+    <input type="range" class="ba__range" min="0" max="100" step="1" value="50" aria-label={h.sliderLabel} aria-valuetext={h.valuetext.replace('{n}', '50')} />
+  </div>
+  <figcaption>{h.caption}</figcaption>
+</figure>
+
+<style>
+  .ba-wrap {
+    width: 100%;
+  }
+
+  .ba {
+    position: relative;
+    background: #FFFFFF;
+    border: 2px solid #0D0D0D;
+    box-shadow: 12px 12px 0 #0D0D0D;
+    container-type: inline-size;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: ew-resize;
+  }
+
+  .ba__chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-left: 10px;
+    background: #E9E6E1;
+    border-bottom: 2px solid #0D0D0D;
+  }
+
+  .ba__chrome span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0D0D0D;
+    opacity: 0.25;
+  }
+
+  .ba__view {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .ba__view {
+      aspect-ratio: 5 / 4;
+    }
+  }
+
+  .ba__layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .ba__after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+
+  /* Mock: stary sajt */
+  .ba__before {
+    background: #FFFFE0;
+    font-family: 'Times New Roman', Times, serif;
+    color: #000;
+  }
+
+  .old__head {
+    padding: 2.5cqw;
+    background: #000080;
+    color: #FFFF00;
+    font-weight: bold;
+    font-size: 6cqw;
+    text-align: center;
+    text-shadow: 0.4cqw 0.4cqw 0 #FF0000;
+  }
+
+  .old__welcome {
+    padding: 1.5cqw;
+    font-family: 'Comic Sans MS', cursive;
+    color: #FF0000;
+    font-size: 3.2cqw;
+    text-align: center;
+  }
+
+  .old__links {
+    margin: 0 2cqw;
+    padding: 1cqw;
+    background: #C0C0C0;
+    border: 0.4cqw outset #DDDDDD;
+    color: #0000EE;
+    text-decoration: underline;
+    font-size: 2.6cqw;
+    text-align: center;
+  }
+
+  .old__cols {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 2cqw;
+    padding: 2cqw;
+  }
+
+  .old__menu {
+    padding: 1.5cqw;
+    background: #C0C0C0;
+    border: 0.5cqw outset #DDDDDD;
+    font-size: 2.4cqw;
+    color: #0000EE;
+    text-decoration: underline;
+  }
+
+  .old__menu-title {
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 1cqw;
+  }
+
+  .old__h {
+    font-size: 3.4cqw;
+    font-weight: bold;
+    color: #800000;
+    text-decoration: underline;
+    margin-bottom: 1cqw;
+  }
+
+  .old__text {
+    font-size: 2.5cqw;
+  }
+
+  .old__photo {
+    margin-top: 2cqw;
+    height: 22cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DDDDDD;
+    border: 0.3cqw dashed #808080;
+    color: #808080;
+    font-size: 2.4cqw;
+  }
+
+  .old__foot {
+    padding: 2cqw;
+    text-align: center;
+    font-size: 2cqw;
+  }
+
+  /* Mock: nowy sajt */
+  .ba__after {
+    background: #F6F1EA;
+    font-family: var(--font-text);
+    color: #1B1B1B;
+  }
+
+  .new__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3cqw 4cqw;
+  }
+
+  .new__logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 4.2cqw;
+    line-height: 1;
+  }
+
+  .new__sub {
+    font-size: 2cqw;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6B5B4B;
+  }
+
+  .new__nav {
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+    font-size: 2.3cqw;
+    color: #1B1B1B;
+  }
+
+  .new__call {
+    padding: 1.2cqw 2.4cqw;
+    border-radius: 99cqw;
+    background: #1F3B2D;
+    color: #FFFFFF;
+  }
+
+  .new__hero {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3cqw;
+    align-items: center;
+    padding: 2cqw 4cqw;
+  }
+
+  .new__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 6.2cqw;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #1F3B2D;
+  }
+
+  .new__lead {
+    margin: 2cqw 0 3cqw;
+    font-size: 2.6cqw;
+    color: #4A4036;
+  }
+
+  .new__cta {
+    display: inline-block;
+    padding: 1.6cqw 3cqw;
+    border-radius: 99cqw;
+    background: #A8501F;
+    color: #FFFFFF;
+    font-size: 2.4cqw;
+  }
+
+  .new__illus {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2cqw;
+    background: #D9A877;
+  }
+
+  .new__illus span {
+    position: absolute;
+    display: block;
+  }
+
+  .cab {
+    left: 14%;
+    top: 18%;
+    width: 38%;
+    height: 64%;
+    border-radius: 1cqw;
+    background: #8A5A35;
+  }
+
+  .shelf {
+    left: 58%;
+    width: 28%;
+    height: 4%;
+    background: #F6F1EA;
+  }
+
+  .shelf--1 {
+    top: 30%;
+  }
+
+  .shelf--2 {
+    top: 50%;
+  }
+
+  .lamp {
+    right: 10%;
+    top: 6%;
+    width: 12cqw;
+    height: 12cqw;
+    border-radius: 50%;
+    background: #1F3B2D;
+  }
+
+  .new__features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2cqw;
+    padding: 3cqw 4cqw;
+    border-top: 0.3cqw solid #E2D8CB;
+    font-size: 2.4cqw;
+    font-weight: 600;
+  }
+
+  .new__features span::before {
+    content: '';
+    display: inline-block;
+    width: 1.6cqw;
+    height: 1.6cqw;
+    margin-right: 1cqw;
+    background: #A8501F;
+  }
+
+  /* Ползунок и ручка */
+  .ba__tag {
+    position: absolute;
+    bottom: 12px;
+    z-index: 2;
+    padding: 6px 10px;
+    font: 700 0.75rem/1 var(--font-text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ba__tag--before {
+    left: 12px;
+    background: #0D0D0D;
+    color: #FFFFFF;
+  }
+
+  .ba__tag--after {
+    right: 12px;
+    background: #FF5A00;
+    color: #0D0D0D;
+  }
+
+  .ba__handle {
+    position: absolute;
+    z-index: 3;
+    top: 28px;
+    bottom: 0;
+    left: var(--pos);
+    width: 4px;
+    transform: translateX(-50%);
+    background: #0D0D0D;
+    pointer-events: none;
+  }
+
+  .ba__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    background: #FF5A00;
+    border: 3px solid #0D0D0D;
+    border-radius: 50%;
+  }
+
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .ba:has(.ba__range:focus-visible) .ba__knob {
+    outline: 3px solid #0D0D0D;
+    box-shadow: 0 0 0 7px #FFFFFF;
+  }
+
+  figcaption {
+    margin-top: 22px;
+    font-size: 0.875rem;
+  }
+
+  html[data-theme="dark"] figcaption {
+    color: var(--on-orange);
+  }
+
+  @media (min-width: 1024px) {
+    html[data-theme="dark"] figcaption {
+      text-align: right;
+    }
+  }
+
+  html[data-theme="light"] figcaption {
+    color: var(--fg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>('.ba__range');
+    if (!range) return;
+    const template = el.dataset.valuetext ?? '';
+
+    const set = (v: number) => {
+      const n = Math.min(100, Math.max(0, Math.round(v)));
+      el.style.setProperty('--pos', n + '%');
+      range.value = String(n);
+      range.setAttribute('aria-valuetext', template.replace('{n}', String(n)));
+    };
+
+    const fromClientX = (clientX: number) => {
+      const rect = el.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    };
+
+    range.addEventListener('input', () => set(Number(range.value)));
+
+    const onMove = (e: PointerEvent) => set(fromClientX(e.clientX));
+    const onEnd = (e: PointerEvent) => {
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerup', onEnd);
+      el.removeEventListener('pointercancel', onEnd);
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    };
+
+    el.addEventListener('pointerdown', (e) => {
+      el.setPointerCapture(e.pointerId);
+      set(fromClientX(e.clientX));
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerup', onEnd);
+      el.addEventListener('pointercancel', onEnd);
+    });
+  });
+</script>

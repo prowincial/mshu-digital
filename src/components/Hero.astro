@@ -1,0 +1,158 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const h = t(lang).hero;
+---
+
+<section class="hero t" aria-labelledby="hero-title">
+  <div class="hero__plane" aria-hidden="true"></div>
+  <div class="hero__text">
+    <p class="hero__eyebrow">{h.eyebrow}</p>
+    <h1 id="hero-title">{h.title}</h1>
+    <p class="hero__lead">{h.lead}</p>
+    <a class="btn btn--primary" href="#kontakt">{h.button}</a>
+    <p class="hero__note">{h.note}</p>
+  </div>
+  <div class="hero__visual">
+    <BeforeAfter lang={lang} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: var(--pad) minmax(0, 1fr) var(--pad);
+  }
+
+  .hero__plane {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    background: var(--orange);
+    z-index: 0;
+  }
+
+  .hero__text,
+  .hero__visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__text {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    padding-block: 40px 32px;
+  }
+
+  .hero__visual {
+    grid-column: 2;
+    grid-row: 2;
+    padding-bottom: 48px;
+  }
+
+  html[data-theme="dark"] .hero__plane {
+    grid-row: 2;
+    margin-top: 35%;
+  }
+
+  html[data-theme="dark"] .hero__text,
+  html[data-theme="dark"] .hero__lead {
+    color: var(--fg);
+  }
+
+  html[data-theme="dark"] .hero__eyebrow,
+  html[data-theme="dark"] .hero__note {
+    color: var(--muted);
+  }
+
+  html[data-theme="light"] .hero {
+    color: var(--on-orange);
+  }
+
+  html[data-theme="light"] .hero .btn--primary {
+    background: #111111;
+    color: #FFFFFF;
+  }
+
+  html[data-theme="light"] .hero .btn--primary:hover {
+    box-shadow: 3px 3px 0 #FFFFFF;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 20px;
+    font: 600 0.8125rem/1.4 var(--font-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    margin: 0 0 28px;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 1rem + 6vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
+  .hero__lead {
+    max-width: 34ch;
+    margin-bottom: 32px;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  .hero__note {
+    margin-top: 14px;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: var(--pad) minmax(0, 1.1fr) clamp(32px, 4vw, 72px) minmax(0, 1fr) var(--pad);
+      min-height: calc(100svh - var(--header-h));
+    }
+
+    .hero__plane {
+      grid-row: 1;
+      margin-top: 0;
+    }
+
+    html[data-theme="dark"] .hero__plane {
+      grid-column: 4 / 6;
+      grid-row: 1;
+      margin-top: 0;
+      margin-left: 22%;
+    }
+
+    html[data-theme="light"] .hero__plane {
+      grid-column: 1 / 4;
+      grid-row: 1;
+      margin-top: 0;
+    }
+
+    .hero__text {
+      grid-column: 2;
+      grid-row: 1;
+      padding-block: 64px;
+    }
+
+    .hero__visual {
+      grid-column: 4;
+      grid-row: 1;
+      align-self: center;
+      padding-block: 64px;
+    }
+
+    .hero__lead {
+      font-size: 1.25rem;
+    }
+  }
+</style>

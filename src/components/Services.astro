@@ -1,0 +1,217 @@
+---
+import { content } from '../i18n/content';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const s = content[lang].services;
+---
+
+<section id="zakres" class="services t" aria-labelledby="services-title">
+  <div class="services__grid">
+    <h2 id="services-title" class="services__title">{s.title}</h2>
+
+    <ol class="services__list">
+      {s.items.map((item, i) => (
+        <li class="services__item">
+          <span class="services__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="services__name">{item.name}</h3>
+          <p class="services__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="support">
+    <h3 class="support__title">{s.support.title}</h3>
+
+    <div class="support__cells">
+      <div class="support__cell support__cell--free">
+        <p class="support__label">{s.support.freeLabel}</p>
+        <ul class="support__list support__list--free">
+          {s.support.free.map((text) => (
+            <li>
+              <svg class="support__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              {text}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="support__cell support__cell--paid">
+        <p class="support__label">{s.support.paidLabel}</p>
+        <ul class="support__list support__list--paid">
+          {s.support.paid.map((text) => (
+            <li>
+              <svg class="support__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v10M7 12h10" /></svg>
+              {text}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    overflow-x: clip;
+    padding: clamp(80px, 10vw, 160px) var(--pad);
+  }
+
+  .services__title {
+    margin-bottom: 40px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1rem + 3.5vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .services__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    align-items: baseline;
+    padding: 32px 0;
+    border-top: 2px solid var(--fg);
+  }
+
+  .services__item:last-child {
+    border-bottom: 2px solid var(--fg);
+  }
+
+  .services__num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    line-height: 1;
+    color: var(--orange);
+  }
+
+  html[data-theme="light"] .services__num {
+    color: #111111;
+  }
+
+  .services__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .services__text {
+    grid-column: 1 / -1;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Wsparcie */
+  .support {
+    margin-top: clamp(64px, 8vw, 120px);
+  }
+
+  .support__title {
+    margin-bottom: 28px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .support__cells {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .support__cell {
+    padding: clamp(28px, 4vw, 56px);
+  }
+
+  .support__cell--free {
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+
+  .support__cell--paid {
+    border: 3px solid var(--fg);
+    color: var(--fg);
+  }
+
+  .support__label {
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+
+  .support__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .support__list li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 1.125rem;
+  }
+
+  .support__list--free li {
+    border-top: 1px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .support__list--paid li {
+    border-top: 1px solid var(--line);
+  }
+
+  .support__icon {
+    flex: none;
+    margin-top: 3px;
+  }
+
+  html[data-theme="light"] .support__cell--paid .support__list--paid li {
+    border-top-color: var(--line);
+  }
+
+  @media (min-width: 768px) {
+    .support__cells {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    .services__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: clamp(32px, 5vw, 96px);
+    }
+
+    .services__title {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+      align-self: start;
+      margin-bottom: 0;
+    }
+
+    .services__item {
+      grid-template-columns: 7rem minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+
+    .services__text {
+      grid-column: auto;
+    }
+  }
+</style>

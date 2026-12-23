@@ -1,0 +1,171 @@
+/* Motywy: ciemny (domyślny) i jasny */
+html[data-theme="dark"] {
+  --bg: #0D0D0D;
+  --fg: #F2EFEA;
+  --muted: #A39E96;
+  --line: #2A2A2A;
+  --surface: #171717;
+  --orange: #FF5A00;
+  --on-orange: #0D0D0D;
+  --focus: #FF5A00;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #FFFFFF;
+  --fg: #111111;
+  --muted: #55524D;
+  --line: #E4E1DC;
+  --surface: #F4F2EF;
+  --orange: #FF5A00;
+  --on-orange: #111111;
+  --focus: #111111;
+  color-scheme: light;
+}
+
+:root {
+  --font-display: 'Unbounded Variable', sans-serif;
+  --font-text: 'Onest Variable', system-ui, sans-serif;
+  --pad: clamp(20px, 4vw, 56px);
+  --header-h: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; }
+}
+
+/* Базовые стили */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.0625rem/1.6 var(--font-text);
+}
+
+img {
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+a {
+  color: inherit;
+}
+
+/* Плавная смена темы */
+body,
+header,
+.t {
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Скрыто визуально, доступно для программ чтения экрана */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  font: 600 1rem var(--font-text);
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.btn--primary {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+.btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--fg);
+}
+
+.btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Заглушки */
+.ph {
+  outline: 2px dashed currentColor;
+  outline-offset: 3px;
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, currentColor 22%, transparent) 6px 12px);
+  padding: 0 .12em;
+}
+
+.ph-box {
+  border: 2px dashed currentColor;
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, currentColor 14%, transparent) 10px 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.ph-box__tag {
+  font: 600 .75rem var(--font-text);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}

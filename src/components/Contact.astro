@@ -1,0 +1,443 @@
+---
+import { content } from '../i18n/content';
+import { site, isPlaceholder, formMode } from '../config/site';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const c = content[lang].contact;
+const ph = content[lang].placeholder;
+const privacyHref = lang === 'pl' ? '/polityka-prywatnosci/' : '/en/privacy-policy/';
+const subject = lang === 'pl' ? 'Nowe zgłoszenie ze strony' : 'New enquiry from the website';
+---
+
+<section id="kontakt" class="contact t" aria-labelledby="contact-title">
+  <div class="contact__plane" aria-hidden="true"></div>
+
+  <div class="contact__text">
+    <h2 id="contact-title" class="contact__title">{c.title}</h2>
+    <p class="contact__lead">{c.lead}</p>
+    <p class="contact__email-label">{c.emailLabel}</p>
+    <a class="contact__email" href={`mailto:${site.email}`}>
+      {isPlaceholder(site.email) ? <span class="ph" title={ph}>{site.email}</span> : site.email}
+    </a>
+  </div>
+
+  <form
+    class="contact__form"
+    novalidate
+    data-contact-form
+    data-mode={formMode}
+    data-endpoint={site.form.endpoint}
+    data-email={site.email}
+    data-lang={lang}
+    data-msg-sending={c.states.sending}
+    data-msg-success={c.states.success}
+    data-msg-error={c.states.error}
+    data-msg-test={c.states.test}
+    data-msg-submit={c.submit}
+    data-msg-err-name={c.errors.name}
+    data-msg-err-contact={c.errors.contact}
+    data-msg-err-contact-invalid={c.errors.contactInvalid}
+    data-msg-err-message={c.errors.message}
+  >
+    <div class="field">
+      <label for="f-name">{c.fields.name}</label>
+      <input id="f-name" type="text" name="name" autocomplete="name" required aria-describedby="err-name" />
+      <p class="field__error" id="err-name" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="f-contact">{c.fields.contact}</label>
+      <input id="f-contact" type="text" name="contact" autocomplete="email" inputmode="email" required aria-describedby="err-contact" />
+      <p class="field__error" id="err-contact" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="f-website">{c.fields.website} <span class="field__opt">{c.fields.optional}</span></label>
+      <input id="f-website" type="text" name="website" inputmode="url" placeholder={c.fields.websitePlaceholder} />
+    </div>
+
+    <div class="field">
+      <label for="f-message">{c.fields.message}</label>
+      <textarea id="f-message" name="message" rows="5" placeholder={c.fields.messagePlaceholder} required aria-describedby="err-message"></textarea>
+      <p class="field__error" id="err-message" hidden></p>
+    </div>
+
+    <div class="form__hp" style="display:none" aria-hidden="true">
+      <label for="f-botcheck">{c.fields.honeypot}</label>
+      <input id="f-botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <input type="hidden" name="subject" value={subject} />
+    {site.form.accessKey && <input type="hidden" name="access_key" value={site.form.accessKey} />}
+
+    <button type="submit" class="btn btn--primary contact__submit">{c.submit}</button>
+
+    <div class="form__status" role="status" aria-live="polite" hidden></div>
+
+    <p class="form__rodo">{c.rodo} <a href={privacyHref}>{c.rodoLink}</a></p>
+  </form>
+</section>
+
+<script>
+  const loadedAt = Date.now();
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const PHONE_RE = /^\+?\d{9,15}$/;
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const d = form.dataset;
+    const isLive = d.mode === 'live';
+    const endpoint = d.endpoint ?? '';
+    const email = d.email ?? '';
+    const msg = {
+      sending: d.msgSending ?? '',
+      success: d.msgSuccess ?? '',
+      error: d.msgError ?? '',
+      test: d.msgTest ?? '',
+      submit: d.msgSubmit ?? '',
+      errName: d.msgErrName ?? '',
+      errContact: d.msgErrContact ?? '',
+      errContactInvalid: d.msgErrContactInvalid ?? '',
+      errMessage: d.msgErrMessage ?? '',
+    };
+
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const status = form.querySelector<HTMLElement>('.form__status');
+    const nameInput = form.querySelector<HTMLInputElement>('[name="name"]');
+    const contactInput = form.querySelector<HTMLInputElement>('[name="contact"]');
+    const messageInput = form.querySelector<HTMLTextAreaElement>('[name="message"]');
+    const honeypot = form.querySelector<HTMLInputElement>('[name="botcheck"]');
+    if (!submitBtn || !status || !nameInput || !contactInput || !messageInput) return;
+
+    const withEmail = (text: string) => text.replace('{email}', email);
+
+    const setError = (input: Field, text: string | null) => {
+      const p = form.querySelector<HTMLElement>(`#err-${input.name}`);
+      if (text) {
+        input.setAttribute('aria-invalid', 'true');
+        if (p) {
+          p.textContent = text;
+          p.hidden = false;
+        }
+      } else {
+        input.removeAttribute('aria-invalid');
+        if (p) {
+          p.textContent = '';
+          p.hidden = true;
+        }
+      }
+    };
+
+    const showStatus = (text: string, variant?: 'test' | 'error') => {
+      status.textContent = text;
+      status.className = variant ? `form__status form__status--${variant}` : 'form__status';
+      status.hidden = false;
+      status.tabIndex = -1;
+      status.focus();
+    };
+
+    const validate = (): boolean => {
+      const name = nameInput.value.trim();
+      const contact = contactInput.value.trim();
+      const message = messageInput.value.trim();
+
+      let contactErr: string | null = null;
+      if (!contact) {
+        contactErr = msg.errContact;
+      } else {
+        const phone = contact.replace(/[\s\-()]/g, '');
+        if (!EMAIL_RE.test(contact) && !PHONE_RE.test(phone)) contactErr = msg.errContactInvalid;
+      }
+
+      const checks: [Field, string | null][] = [
+        [nameInput, name ? null : msg.errName],
+        [contactInput, contactErr],
+        [messageInput, message.length >= 10 ? null : msg.errMessage],
+      ];
+      checks.forEach(([input, text]) => setError(input, text));
+
+      const first = checks.find(([, text]) => text);
+      if (first) {
+        first[0].focus();
+        return false;
+      }
+      return true;
+    };
+
+    [nameInput, contactInput, messageInput].forEach((input) =>
+      input.addEventListener('input', () => setError(input, null)),
+    );
+
+    const setBusy = (busy: boolean) => {
+      submitBtn.disabled = busy;
+      submitBtn.textContent = busy ? msg.sending : msg.submit;
+      if (busy) form.setAttribute('aria-busy', 'true');
+      else form.removeAttribute('aria-busy');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      if (honeypot?.checked || Date.now() - loadedAt < 3000) {
+        showStatus(msg.success);
+        return;
+      }
+
+      setBusy(true);
+
+      if (!isLive) {
+        setTimeout(() => {
+          setBusy(false);
+          showStatus(withEmail(msg.test), 'test');
+        }, 600);
+        return;
+      }
+
+      try {
+        const fd = new FormData(form);
+        const contactValue = contactInput.value.trim();
+        if (EMAIL_RE.test(contactValue)) fd.set('replyto', contactValue);
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fd,
+        });
+        const data: { success?: boolean } | null = res.ok ? await res.json() : null;
+        setBusy(false);
+        if (data?.success === true) {
+          showStatus(msg.success);
+          form.reset();
+        } else {
+          showStatus(withEmail(msg.error), 'error');
+        }
+      } catch {
+        setBusy(false);
+        showStatus(withEmail(msg.error), 'error');
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: var(--pad) minmax(0, 1fr) var(--pad);
+    overflow-x: clip;
+    padding: clamp(80px, 10vw, 160px) 0;
+  }
+
+  .contact__plane {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    background: var(--orange);
+  }
+
+  html[data-theme="light"] .contact__plane {
+    grid-row: 1;
+  }
+
+  .contact__text {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  html[data-theme="light"] .contact__text {
+    color: #111111;
+    padding-block: clamp(28px, 4vw, 56px);
+  }
+
+  .contact__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 1rem + 4.5vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+
+  .contact__lead {
+    max-width: 40ch;
+    margin: 24px 0 40px;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .contact__email-label {
+    font-size: .9375rem;
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    overflow-wrap: anywhere;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .contact__form {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    color: #0D0D0D;
+    padding-block: 32px;
+  }
+
+  html[data-theme="light"] .contact__form {
+    color: #111111;
+    padding: 40px 0 0;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: .9375rem;
+  }
+
+  .field__opt {
+    font-weight: 400;
+  }
+
+  .field input,
+  .field textarea {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    font: 400 1rem/1.5 var(--font-text);
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #0D0D0D;
+    border-radius: 0;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #6B6B6B;
+    opacity: 1;
+  }
+
+  .contact__form :focus-visible {
+    outline: 3px solid #0D0D0D;
+    outline-offset: 2px;
+  }
+
+  .field [aria-invalid="true"] {
+    border-width: 3px;
+    border-style: dashed;
+  }
+
+  html[data-theme="light"] .field [aria-invalid="true"] {
+    border-color: #B3261E;
+  }
+
+  .field__error {
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: .875rem;
+    color: #0D0D0D;
+  }
+
+  html[data-theme="light"] .field__error {
+    color: #B3261E;
+  }
+
+  .form__hp {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .contact__submit {
+    background: #0D0D0D;
+    color: #FFFFFF;
+  }
+
+  .contact__submit:hover {
+    box-shadow: 3px 3px 0 #FFFFFF;
+  }
+
+  html[data-theme="light"] .contact__submit {
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+
+  html[data-theme="light"] .contact__submit:hover {
+    box-shadow: 3px 3px 0 var(--fg);
+  }
+
+  .form__status {
+    margin-top: 20px;
+    padding: 16px;
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+  }
+
+  .form__status--test {
+    border-style: dashed;
+    background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, currentColor 22%, transparent) 6px 12px);
+  }
+
+  .form__status--error {
+    border-color: #B3261E;
+  }
+
+  .form__rodo {
+    margin-top: 20px;
+    font-size: .875rem;
+  }
+
+  @media (min-width: 1024px) {
+    .contact {
+      grid-template-columns: var(--pad) minmax(0, 5fr) clamp(32px, 4vw, 72px) minmax(0, 7fr) var(--pad);
+    }
+
+    .contact__plane {
+      grid-row: 1;
+      grid-column: 4 / 6;
+    }
+
+    html[data-theme="light"] .contact__plane {
+      grid-column: 1 / 4;
+    }
+
+    .contact__text {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    html[data-theme="light"] .contact__text {
+      padding-right: clamp(24px, 3vw, 48px);
+    }
+
+    .contact__form {
+      grid-column: 4;
+      grid-row: 1;
+      padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    }
+
+    html[data-theme="light"] .contact__form {
+      padding: 0;
+    }
+  }
+</style>

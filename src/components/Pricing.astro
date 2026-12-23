@@ -1,0 +1,126 @@
+---
+import { content } from '../i18n/content';
+import { site } from '../config/site';
+import Fill from './Fill.astro';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const p = content[lang].pricing;
+---
+
+{
+  site.pricing.enabled && (
+    <section id="cena" class="price" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="price__title">{p.title}</h2>
+      <p class="price__label">{p.priceLabel}</p>
+      <p class="price__value">
+        <Fill text={p.price} vars={{ price: site.pricing.priceFrom }} lang={lang} />
+      </p>
+
+      <div class="price__details">
+        <div class="price__col">
+          <p class="price__dur-label">{p.durationLabel}</p>
+          <p class="price__dur">
+            <Fill text={p.duration} vars={{ duration: site.pricing.duration }} lang={lang} />
+          </p>
+        </div>
+
+        <p class="price__text">{p.text}</p>
+
+        <div class="price__col">
+          <p class="price__included">{p.included}</p>
+          <a class="btn price__cta" href="#kontakt">{p.cta}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .price {
+    overflow-x: clip;
+    padding: clamp(72px, 9vw, 144px) var(--pad);
+    background: var(--orange);
+    color: #0D0D0D;
+  }
+
+  .price :global(:focus-visible) {
+    outline-color: #0D0D0D;
+  }
+
+  .price__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .price__label {
+    margin: 24px 0 8px;
+    font-size: 1.125rem;
+  }
+
+  .price__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 11vw, 13rem);
+    line-height: .92;
+    letter-spacing: -0.04em;
+    overflow-wrap: break-word;
+  }
+
+  .price__details {
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: 32px;
+    border-top: 3px solid #0D0D0D;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .price__dur-label {
+    font-weight: 600;
+    font-size: .8125rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  .price__dur {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  }
+
+  .price__text {
+    max-width: 40ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .price__included {
+    margin-bottom: 20px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .price__cta {
+    background: #0D0D0D;
+    color: #FFFFFF;
+  }
+
+  .price__cta:hover {
+    box-shadow: 3px 3px 0 #FFFFFF;
+  }
+
+  @media (min-width: 1024px) {
+    .price__details {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+  }
+</style>

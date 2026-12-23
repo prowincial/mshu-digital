@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import About from '../components/About.astro';
+import Pricing from '../components/Pricing.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Base
+  lang="pl"
+  title="Maksim Shumak — strony internetowe dla małych firm"
+  description="Projektuję i buduję strony internetowe dla małych firm w Polsce. Zacznę od bezpłatnego przeglądu Państwa obecnej strony."
+  alternates={{ pl: '/', en: '/en/' }}
+  jsonLd
+>
+  <Hero lang="pl" />
+  <Work lang="pl" />
+  <Services lang="pl" />
+  <Process lang="pl" />
+  <About lang="pl" />
+  <Pricing lang="pl" />
+  <Contact lang="pl" />
+</Base>

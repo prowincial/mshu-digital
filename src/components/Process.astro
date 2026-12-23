@@ -1,0 +1,158 @@
+---
+import { content } from '../i18n/content';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const p = content[lang].process;
+// Szerokość hasła w em minus ~45% ostatniej litery (Unbounded 800): poza ekran wychodzi tylko część ostatniej litery.
+const fit = lang === 'pl' ? 7.92 : 7.15;
+---
+
+<section id="proces" class="process t" aria-labelledby="process-title">
+  <p class="process__big" aria-hidden="true" style={`--fit:${fit}`}>{p.bigWord}</p>
+
+  <h2 id="process-title" class="process__title">{p.title}</h2>
+
+  <ol class="steps">
+    {p.steps.map((step, i) => (
+      <li class="step" style={`--i:${i}`}>
+        <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="step__name">{step.name}</h3>
+
+        <div class="step__part">
+          <p class="step__label">{p.fromLabel}</p>
+          <p class="step__text">{step.from}</p>
+        </div>
+
+        <div class="step__part step__part--get">
+          <p class="step__label">{p.getLabel}</p>
+          <p class="step__text">{step.get}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .process {
+    overflow-x: clip;
+    padding: clamp(80px, 10vw, 160px) 0;
+  }
+
+  .process__big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: calc((100vw - var(--pad)) / var(--fit));
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    padding-left: var(--pad);
+    color: var(--bg);
+    -webkit-text-stroke: 4px var(--fg);
+    paint-order: stroke fill;
+  }
+
+  .process__title {
+    margin: 24px 0 clamp(48px, 6vw, 96px);
+    padding: 0 var(--pad);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--pad);
+  }
+
+  /* До 1200px: одна колонка */
+  .step {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 20px;
+    padding-bottom: 40px;
+  }
+
+  .step__num {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: var(--orange);
+    color: #0D0D0D;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+
+  .step__name {
+    grid-column: 2;
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .step__part {
+    grid-column: 2;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .step__label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .step__text {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
+  .step__part--get .step__text {
+    font-weight: 600;
+  }
+
+  /* От 1200px: лестница */
+  @media (min-width: 1200px) {
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .step {
+      display: block;
+      padding-bottom: 0;
+      margin-top: calc(var(--i) * 56px);
+    }
+
+    .step__name {
+      margin: 20px 0 4px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .process__big {
+      -webkit-text-stroke-width: 3px;
+    }
+  }
+</style>

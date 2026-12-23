@@ -1,0 +1,49 @@
+---
+interface Props {
+  aspect?: string;
+}
+
+const { aspect } = Astro.props;
+---
+
+<div class="bf">
+  <div class="bf__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div
+    class:list={['bf__body', { 'bf__body--fixed': !!aspect }]}
+    style={aspect ? `aspect-ratio: ${aspect}` : undefined}
+  >
+    <slot />
+  </div>
+</div>
+
+<style>
+  .bf {
+    background: #FFFFFF;
+    border: 2px solid #0D0D0D;
+    box-shadow: 12px 12px 0 #0D0D0D;
+  }
+
+  .bf__chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-left: 10px;
+    background: #E9E6E1;
+    border-bottom: 2px solid #0D0D0D;
+  }
+
+  .bf__chrome span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0D0D0D;
+    opacity: 0.25;
+  }
+
+  .bf__body--fixed {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import { content } from '../i18n/content';
+import { site } from '../config/site';
+
+interface Props {
+  lang: 'pl' | 'en';
+}
+
+const { lang } = Astro.props;
+const c = content[lang].about;
+const ph = content[lang].placeholder;
+const portrait = site.photos.portrait;
+---
+
+<section id="o-mnie" class="about t" aria-labelledby="about-title">
+  <div class="about__grid">
+    <div class="about__media">
+      {
+        portrait ? (
+          <img class="about__photo" src={portrait} alt={c.photoAlt} width="800" height="1000" loading="lazy" />
+        ) : (
+          <div class="ph-box about__ph" role="img" aria-label={`${c.photoLabel} — ${ph}`}>
+            <span class="about__ph-label">{c.photoLabel}</span>
+            <span class="ph-box__tag">{ph}</span>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="about__text">
+      <h2 id="about-title" class="visually-hidden">{c.title}</h2>
+      <p class="about__hello">{c.hello}</p>
+      <p class="about__statement">{c.statement}</p>
+      {c.paragraphs.map((p) => <p class="about__par">{p}</p>)}
+
+      <dl class="about__facts">
+        {c.facts.map(([value, label]) => (
+          <div class="about__fact">
+            <dt class="about__label">{label}</dt>
+            <dd class="about__value">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    overflow-x: clip;
+    padding: clamp(80px, 10vw, 160px) var(--pad);
+  }
+
+  .about__grid {
+    display: grid;
+    gap: 48px;
+  }
+
+  .about__media {
+    background: var(--orange);
+    color: #0D0D0D;
+    margin-left: calc(-1 * var(--pad));
+    padding: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) var(--pad);
+  }
+
+  .about__photo,
+  .about__ph {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .about__photo {
+    display: block;
+  }
+
+  .about__ph {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about__ph-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  .about__hello {
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--orange);
+  }
+
+  html[data-theme="light"] .about__hello {
+    color: var(--fg);
+  }
+
+  .about__statement {
+    margin-bottom: 32px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 1rem + 3.2vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+  }
+
+  .about__par {
+    max-width: 52ch;
+    margin-bottom: 16px;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .about__facts {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about__fact {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 4px 20px;
+    border-left: 3px solid var(--fg);
+  }
+
+  .about__label {
+    font-size: .875rem;
+    color: var(--muted);
+  }
+
+  .about__value {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 640px) {
+    .about__facts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(40px, 6vw, 112px);
+      align-items: center;
+    }
+  }
+</style>

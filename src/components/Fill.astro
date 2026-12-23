@@ -1,0 +1,20 @@
+---
+import { content } from '../i18n/content';
+import { isPlaceholder } from '../config/site';
+
+interface Props {
+  text: string;
+  vars: Record<string, string>;
+  lang: 'pl' | 'en';
+}
+
+const { text, vars, lang } = Astro.props;
+const parts = text.split(/\{(\w+)\}/);
+const ph = content[lang].placeholder;
+---
+
+{parts.map((part, i) => {
+  if (i % 2 === 0) return part;
+  const value = vars[part] ?? '';
+  return isPlaceholder(value) ? <span class="ph" title={ph}>{value}</span> : value;
+})}
