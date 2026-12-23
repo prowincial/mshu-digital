@@ -9,7 +9,7 @@ export const site = {
     nip: '1133203872',
     regon: '544923746',
   },
-  url: 'https://example.com', // ZAŚLEPKA domena
+  url: 'https://mshu-digital.maximelshumak.workers.dev', // tymczasowy adres Cloudflare; po zakupie domeny podmienić
   email: 'kontakt@example.com', // ZAŚLEPKA adres e-mail
   // Ścieżka do logo, np. '/logo.svg'; null = imię tekstem
   logo: null as string | null,
@@ -25,7 +25,7 @@ export const site = {
   // Dane do polityki prywatności (ZAŚLEPKI)
   privacy: {
     formProvider: 'Web3Forms', // do sprawdzenia z prawnikiem: gdzie Web3Forms przetwarza dane, umowa powierzenia
-    hosting: 'HOSTING', // ZAŚLEPKA hosting
+    hosting: 'Cloudflare, Inc.', // do sprawdzenia z prawnikiem: transfer danych poza EOG
     retention: '12 miesięcy', // ZAŚLEPKA — do ustalenia z prawnikiem
     retentionEn: '12 months', // ZAŚLEPKA
   },
@@ -45,7 +45,6 @@ export const PLACEHOLDER_VALUES = [
   'X',
   'kontakt@example.com',
   'https://example.com',
-  'HOSTING',
   '12 miesięcy',
   '12 months',
 ];
