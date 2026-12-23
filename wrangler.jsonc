@@ -1,0 +1,8 @@
+// Konfiguracja Cloudflare Workers: publikujemy gotową stronę statyczną z folderu dist (po `npm run build`).
+{
+  "name": "mshu-digital",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist"
+  }
+}
