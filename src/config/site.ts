@@ -10,7 +10,7 @@ export const site = {
     regon: '544923746',
   },
   url: 'https://mshu-digital.maximelshumak.workers.dev', // tymczasowy adres Cloudflare; po zakupie domeny podmienić
-  email: 'kontakt@example.com', // ZAŚLEPKA adres e-mail
+  email: 'maksim.rabota.work@gmail.com', // adres kontaktowy na stronie
   // Ścieżka do logo, np. '/logo.svg'; null = imię tekstem
   logo: null as string | null,
   // Sekcja cennika (#cena) w nawigacji
